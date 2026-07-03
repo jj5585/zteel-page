@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zteel — The Premium Engine for Local Culinary Legends</title>
+<meta name="description" content="Zteel empowers local restaurants with enterprise-grade tech. Fill tables, eliminate waste, and increase ticket sizes. Zero commissions. One flat fee.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Premium Color Palette */
+    --obsidian: #0B0F13;
+    --charcoal: #1C2329;
+    --slate: #66727D;
+    --linen: #F9F7F3;
+    --white: #FFFFFF;
+    --terracotta: #D35400;
+    --terracotta-dark: #A04000;
+    --gold: #D4AF37;
+    
+    --radius-xl: 32px;
+    --radius-lg: 24px;
+    --radius-md: 12px;
+    --max-w: 1200px;
+    
+    --shadow-soft: 0 20px 40px rgba(11, 15, 19, 0.08);
+    --shadow-glow: 0 0 40px rgba(211, 84, 0, 0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--obsidian);
+    background: var(--linen);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; }
+  ul { list-style: none; }
+
+  ::selection { background: var(--terracotta); color: var(--white); }
+
+  .wrap {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 5%;
+  }
+
+  .eyebrow {
+    font-family: 'Space Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--terracotta);
+    margin-bottom: 16px;
+  }
+  .eyebrow::before {
+    content: ""; width: 24px; height: 1px;
+    background: currentColor; display: inline-block;
+  }
+
+  h1, h2, h3 {
+    font-family: 'DM Serif Display', serif;
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  section { padding: 120px 0; position: relative; }
+  @media(max-width: 768px) { section { padding: 80px 0; } }
+
+  /* ============ NAV ============ */
+  header {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(249, 247, 243, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(11, 15, 19, 0.05);
+    transition: background 0.3s ease;
+  }
+  .dark-nav {
+    background: rgba(11, 15, 19, 0.85);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--white);
+  }
+  nav.wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 80px;
+  }
+  .logo {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800; font-size: 24px; letter-spacing: -0.03em;
+  }
+  .logo span { color: var(--terracotta); }
+  
+  .nav-links { display: flex; gap: 40px; align-items: center; }
+  .nav-links a { font-size: 14px; font-weight: 600; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--terracotta); }
+  
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 14px 32px; border-radius: 99px;
+    font-weight: 700; font-size: 15px;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    border: 1px solid transparent;
+  }
+  .btn-primary { background: var(--terracotta); color: var(--white); box-shadow: var(--shadow-glow); }
+  .btn-primary:hover { background: var(--terracotta-dark); transform: translateY(-2px); box-shadow: 0 10px 20px rgba(211, 84, 0, 0.2); }
+  .btn-outline { border-color: rgba(255,255,255,0.2); color: var(--white); }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); background: rgba(212, 175, 55, 0.05); }
+
+  /* ============ HERO ============ */
+  .hero {
+    background: var(--obsidian);
+    color: var(--white);
+    padding: 160px 0 120px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: ''; position: absolute; top: -50%; left: -10%; width: 120%; height: 100%;
+    background: radial-gradient(circle, rgba(211,84,0,0.1) 0%, rgba(11,15,19,0) 70%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; position: relative; z-index: 2;
+  }
+  @media(max-width: 900px) { .hero-grid { grid-template-columns: 1fr; gap: 48px; text-align: center; } .eyebrow { justify-content: center; } }
+  
+  .hero h1 {
+    font-size: clamp(48px, 6vw, 82px);
+    margin: 0 0 24px;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero p.lede {
+    font-size: 18px; color: var(--slate); max-width: 540px; margin: 0 0 40px; font-weight: 400;
+  }
+  @media(max-width: 900px) { .hero p.lede { margin: 0 auto 40px; } }
+  
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
+  @media(max-width: 900px) { .hero-ctas { justify-content: center; } }
+
+  .trust-marks {
+    display: flex; gap: 24px; font-family: 'Space Mono', monospace; font-size: 11px;
+    color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  @media(max-width: 900px) { .trust-marks { justify-content: center; } }
+
+  /* Radar / Sonar Visual */
+  .sonar-wrapper { position: relative; width: 100%; max-width: 480px; aspect-ratio: 1; margin: 0 auto; }
+  .sonar-circle {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    border-radius: 50%; border: 1px solid rgba(212, 175, 55, 0.15);
+  }
+  .sc-1 { width: 30%; height: 30%; background: rgba(255,255,255,0.02); }
+  .sc-2 { width: 65%; height: 65%; border-style: dashed; }
+  .sc-3 { width: 100%; height: 100%; }
+  
+  .sonar-sweep {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: conic-gradient(from 0deg, rgba(212, 175, 55, 0.2), transparent 40%);
+    animation: sweep 4s linear infinite;
+  }
+  @keyframes sweep { to { transform: rotate(360deg); } }
+  
+  .node {
+    position: absolute; width: 12px; height: 12px; border-radius: 50%;
+    background: var(--terracotta); box-shadow: 0 0 15px var(--terracotta);
+    transform: translate(-50%, -50%); opacity: 0;
+    animation: ping 4s ease-out infinite;
+  }
+  .node.center { background: var(--gold); box-shadow: 0 0 20px var(--gold); top: 50%; left: 50%; opacity: 1; animation: none; width: 16px; height: 16px; }
+  
+  @keyframes ping { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1); } }
+
+  /* ============ PROBLEM (The Pivot) ============ */
+  .section-header { text-align: center; max-width: 700px; margin: 0 auto 80px; }
+  .section-header h2 { font-size: clamp(36px, 4.5vw, 52px); margin-bottom: 24px; color: var(--obsidian); }
+  .section-header p { font-size: 18px; color: var(--slate); }
+
+  .bento-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+  }
+  @media(max-width: 800px) { .bento-grid { grid-template-columns: 1fr; } }
+
+  .receipt-card {
+    background: var(--white); border-radius: var(--radius-lg);
+    padding: 48px; box-shadow: var(--shadow-soft);
+    position: relative; overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.03);
+  }
+  .receipt-card.premium {
+    background: var(--obsidian); color: var(--white);
+    box-shadow: 0 30px 60px rgba(11,15,19,0.2);
+  }
+  .receipt-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 24px; font-weight: 700; margin-bottom: 32px; display: flex; align-items: center; justify-content: space-between; }
+  .receipt-card h3 span { font-size: 12px; font-family: 'Space Mono'; padding: 6px 12px; border-radius: 20px; background: rgba(0,0,0,0.05); }
+  .receipt-card.premium h3 span { background: rgba(212,175,55,0.15); color: var(--gold); }
+  
+  .checklist { display: flex; flex-direction: column; gap: 20px; }
+  .checklist li { display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: 500; border-bottom: 1px dashed rgba(0,0,0,0.1); padding-bottom: 12px; }
+  .receipt-card.premium .checklist li { border-bottom-color: rgba(255,255,255,0.1); }
+  
+  .status { font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; }
+  .status.bad { color: var(--slate); }
+  .status.good { color: var(--terracotta); }
+  .receipt-card.premium .status.good { color: var(--gold); }
+
+  /* ============ FEATURES (The Arsenal) ============ */
+  .features-wrap {
+    background: var(--white); border-radius: var(--radius-xl);
+    padding: 80px; box-shadow: var(--shadow-soft);
+  }
+  @media(max-width: 768px) { .features-wrap { padding: 40px 24px; } }
+  
+  .feature-columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 60px; }
+  @media(max-width: 900px) { .feature-columns { grid-template-columns: 1fr; } }
+  
+  .feature-item { text-align: left; transition: transform 0.3s ease; }
+  .feature-item:hover { transform: translateY(-8px); }
+  .f-icon {
+    width: 64px; height: 64px; border-radius: 16px; background: rgba(211,84,0,0.05);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 24px;
+    color: var(--terracotta);
+  }
+  .feature-item:nth-child(2) .f-icon { background: rgba(212,175,55,0.1); color: #B89018; }
+  .feature-item:nth-child(3) .f-icon { background: rgba(11,15,19,0.05); color: var(--obsidian); }
+  
+  .feature-item h3 { font-family: 'Plus Jakarta Sans'; font-size: 22px; font-weight: 700; margin-bottom: 12px; }
+  .feature-item p { color: var(--slate); font-size: 15px; line-height: 1.7; }
+
+  /* ============ LIVE DEMO (The Magic) ============ */
+  .demo-section { background: var(--charcoal); color: var(--white); overflow: hidden; }
+  .demo-section h2 { color: var(--white); }
+  .demo-section p { color: rgba(255,255,255,0.7); }
+  
+  .app-frame {
+    background: var(--obsidian); max-width: 380px; margin: 0 auto;
+    border-radius: 40px; padding: 12px;
+    border: 4px solid #333; box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    position: relative;
+  }
+  .app-screen { background: var(--linen); border-radius: 28px; overflow: hidden; height: 500px; position: relative; color: var(--obsidian); }
+  
+  .app-header { padding: 24px 20px 0; display: flex; justify-content: space-between; align-items: center; }
+  .live-pulse { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--terracotta); text-transform: uppercase; letter-spacing: 1px; }
+  .pulse-dot { width: 8px; height: 8px; background: var(--terracotta); border-radius: 50%; animation: pulse-anim 1.5s infinite; }
+  @keyframes pulse-anim { 0% { box-shadow: 0 0 0 0 rgba(211,84,0,0.4); } 70% { box-shadow: 0 0 0 10px rgba(211,84,0,0); } 100% { box-shadow: 0 0 0 0 rgba(211,84,0,0); } }
+
+  .food-card {
+    background: var(--white); margin: 20px; border-radius: 20px; padding: 24px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  }
+  .fc-title { font-size: 20px; font-weight: 800; line-height: 1.2; margin-bottom: 4px; }
+  .fc-vendor { font-size: 13px; color: var(--slate); margin-bottom: 20px; }
+  
+  .price-engine { display: flex; align-items: flex-end; gap: 12px; margin-bottom: 16px; }
+  .price-current { font-size: 40px; font-weight: 800; color: var(--terracotta); line-height: 1; }
+  .price-strike { font-size: 18px; color: #A0AAB2; text-decoration: line-through; margin-bottom: 6px; }
+  
+  .urgency-bar { width: 100%; height: 8px; background: #E9ECEF; border-radius: 4px; overflow: hidden; margin-bottom: 12px; }
+  .urgency-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--terracotta)); width: 100%; transition: width 1s ease-in-out; }
+  
+  .fc-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--slate); font-weight: 600; }
+
+  /* ============ PRICING ============ */
+  .pricing { background: var(--white); }
+  .pricing-table {
+    max-width: 900px; margin: 0 auto; background: var(--linen);
+    border-radius: var(--radius-xl); padding: 4px; display: flex;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+  }
+  @media(max-width: 768px) { .pricing-table { flex-direction: column; } }
+  
+  .pt-col { flex: 1; padding: 48px; border-radius: 20px; }
+  .pt-col.zteel { background: var(--obsidian); color: var(--white); box-shadow: var(--shadow-glow); transform: scale(1.02); }
+  
+  .pt-title { font-size: 20px; font-weight: 700; margin-bottom: 32px; color: var(--slate); }
+  .pt-col.zteel .pt-title { color: var(--gold); }
+  
+  .pt-row { display: flex; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid rgba(0,0,0,0.1); font-size: 15px; }
+  .pt-col.zteel .pt-row { border-bottom-color: rgba(255,255,255,0.1); }
+  .pt-row.bold { font-weight: 700; font-size: 18px; border: none; padding-top: 24px; }
+  .pt-val.red { color: var(--terracotta); font-weight: 700; }
+  .pt-col.zteel .pt-val { color: var(--gold); font-weight: 700; }
+
+  /* ============ CTA / WAITLIST ============ */
+  .cta-section { background: var(--terracotta); color: var(--white); text-align: center; }
+  .cta-section h2 { color: var(--white); }
+  .cta-section p { color: rgba(255,255,255,0.9); }
+  
+  .waitlist-form {
+    background: var(--white);
+    padding: 32px;
+    border-radius: var(--radius-lg);
+    max-width: 550px;
+    margin: 40px auto 0;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    text-align: left;
+  }
+  .waitlist-form .row {
+    display: flex;
+    gap: 16px;
+  }
+  @media(max-width: 600px) {
+    .waitlist-form .row { flex-direction: column; }
+  }
+  .waitlist-form input {
+    width: 100%;
+    border: 1px solid rgba(0,0,0,0.1);
+    padding: 16px 20px;
+    font-size: 15px;
+    font-family: inherit;
+    border-radius: var(--radius-md);
+    outline: none;
+    color: var(--obsidian);
+    background: var(--linen);
+    transition: border-color 0.3s;
+  }
+  .waitlist-form input:focus {
+    border-color: var(--terracotta);
+  }
+  .waitlist-form button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 8px;
+    font-size: 16px;
+  }
+
+  /* Success Confirmation */
+  #formConfirm {
+    display: none;
+    background: var(--obsidian);
+    color: var(--gold);
+    padding: 40px 32px;
+    border-radius: var(--radius-lg);
+    max-width: 550px;
+    margin: 40px auto 0;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    text-align: center;
+  }
+  #formConfirm h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  #formConfirm p {
+    color: var(--slate);
+    font-size: 16px;
+  }
+
+  /* ============ FOOTER ============ */
+  footer { background: var(--obsidian); color: var(--slate); padding: 80px 0 40px; border-top: 1px solid rgba(255,255,255,0.05); }
+  .footer-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 48px; margin-bottom: 60px; }
+  footer .logo { color: var(--white); margin-bottom: 16px; display: inline-block; }
+  .footer-desc { max-width: 300px; font-size: 14px; }
+  
+  .f-links { display: flex; gap: 64px; }
+  .f-col h4 { color: var(--white); font-family: 'Space Mono'; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; }
+  .f-col a { display: block; margin-bottom: 12px; font-size: 14px; transition: color 0.2s; }
+  .f-col a:hover { color: var(--gold); }
+  
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; display: flex; justify-content: space-between; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<header id="navbar">
+  <nav class="wrap">
+    <a href="#" class="logo">Z<span>teel</span></a>
+    <div class="nav-links">
+      <a href="#vision">The Vision</a>
+      <a href="#arsenal">The Arsenal</a>
+      <a href="#demo">Live Demo</a>
+      <a href="#join" class="btn btn-primary" style="padding: 10px 24px; font-size: 14px;">Secure Access</a>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Enterprise tech, built for the corner shop</span>
+      <h1>Your food is legendary.<br>Now, <em>your tech is too.</em></h1>
+      <p class="lede">We give independent restaurants the same digital firepower as global chains. Fill empty tables, monetize surplus food, and grow your margins. Zero commissions, forever.</p>
+      <div class="hero-ctas">
+        <a href="#join" class="btn btn-primary">Partner with Zteel</a>
+        <a href="#vision" class="btn btn-outline">Explore the platform</a>
+      </div>
+      <div class="trust-marks">
+        <span>Kerala Launch 2026</span>
+        <span>•</span>
+        <span>No Per-Order Cuts</span>
+      </div>
+    </div>
+    
+    <!-- Sophisticated Sonar Visual -->
+    <div>
+      <div class="sonar-wrapper">
+        <div class="sonar-circle sc-1"></div>
+        <div class="sonar-circle sc-2"></div>
+        <div class="sonar-circle sc-3"></div>
+        <div class="sonar-sweep"></div>
+        <div class="node center"></div>
+        <!-- Pinging nodes representing hungry customers -->
+        <div class="node" style="top: 20%; left: 70%; animation-delay: 0.5s;"></div>
+        <div class="node" style="top: 80%; left: 40%; animation-delay: 1.2s;"></div>
+        <div class="node" style="top: 55%; left: 15%; animation-delay: 2.1s;"></div>
+        <div class="node" style="top: 30%; left: 30%; animation-delay: 3.5s;"></div>
+        <div class="node" style="top: 75%; left: 85%; animation-delay: 0.8s;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM / VISION -->
+<section id="vision">
+  <div class="wrap">
+    <div class="section-header">
+      <span class="eyebrow">The Status Quo</span>
+      <h2>The odds were stacked against you. Until now.</h2>
+      <p>Big chains use algorithms to siphon your neighborhood's appetite while aggregators tax your hard work at 30%. It’s time to flip the script.</p>
+    </div>
+    
+    <div class="bento-grid">
+      <div class="receipt-card">
+        <h3>The Old Way <span>Aggregators</span></h3>
+        <ul class="checklist">
+          <li>Visibility to locals <span class="status bad">Pay to play</span></li>
+          <li>End-of-day surplus <span class="status bad">Goes to the bin</span></li>
+          <li>Data ownership <span class="status bad">They keep it</span></li>
+          <li>Profit margins <span class="status bad">Minus 30%</span></li>
+        </ul>
+      </div>
+      
+      <div class="receipt-card premium">
+        <h3>The Zteel Way <span>Your Shop</span></h3>
+        <ul class="checklist">
+          <li>Visibility to locals <span class="status good">Geo-targeted pushing</span></li>
+          <li>End-of-day surplus <span class="status good">Auto-discount engine</span></li>
+          <li>Data ownership <span class="status good">100% Yours</span></li>
+          <li>Profit margins <span class="status good">You keep every Rupee</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="arsenal" style="background: var(--white);">
+  <div class="wrap features-wrap">
+    <div class="section-header" style="margin-bottom: 40px;">
+      <span class="eyebrow">The Arsenal</span>
+      <h2>Three tools. Infinite potential.</h2>
+      <p>We didn't build a bloated dashboard. We built elegant solutions to the exact three problems bleeding your revenue today.</p>
+    </div>
+    
+    <div class="feature-columns">
+      <div class="feature-item">
+        <div class="f-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <h3>Hyper-Local Radar</h3>
+        <p>Empty tables? Zteel instantly notifies hungry users within a 2km radius with targeted, limited-time offers. No social media algorithms required.</p>
+      </div>
+      <div class="feature-item">
+        <div class="f-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <h3>Dynamic Surplus Engine</h3>
+        <p>List your excess inventory before closing. Our algorithm automatically drops the price as time ticks down, turning guaranteed waste into pure margin.</p>
+      </div>
+      <div class="feature-item">
+        <div class="f-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <h3>Upsell Automation</h3>
+        <p>Seamlessly encourage users to add a dessert or a drink with intelligent, automated micro-rewards, raising your average ticket size effortlessly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE DEMO -->
+<section id="demo" class="demo-section">
+  <div class="wrap bento-grid" style="align-items: center;">
+    <div>
+      <span class="eyebrow" style="color: var(--gold);">See it in action</span>
+      <h2 style="font-size: clamp(32px, 4vw, 48px); margin-bottom: 24px;">Watch waste turn into revenue.</h2>
+      <p style="font-size: 18px; margin-bottom: 32px;">This is the customer view. As closing time approaches, your surplus items dynamically drop in price, pushing notifications to nearby users. Scarcity drives action.</p>
+    </div>
+    
+    <div class="app-frame">
+      <div class="app-screen">
+        <div class="app-header">
+          <span class="logo" style="font-size: 18px;">Z<span>teel</span></span>
+          <div class="live-pulse"><div class="pulse-dot"></div> Live Demo</div>
+        </div>
+        
+        <div class="food-card">
+          <div class="fc-title">Chicken Biryani Pack</div>
+          <div class="fc-vendor">Annapoorna Restaurant • 0.4 km away</div>
+          
+          <div class="price-engine">
+            <span class="price-current" id="dynPrice">₹450</span>
+            <span class="price-strike">₹450</span>
+          </div>
+          
+          <div class="urgency-bar"><div class="urgency-fill" id="dynBar"></div></div>
+          
+          <div class="fc-meta">
+            <span id="dynTime">Closes in 2h 00m</span>
+            <span id="dynViews" style="color: var(--terracotta);">4 viewing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing">
+  <div class="wrap">
+    <div class="section-header">
+      <span class="eyebrow">The Business Model</span>
+      <h2>We profit when you grow. Not by taking a cut.</h2>
+    </div>
+    
+    <div class="pricing-table">
+      <div class="pt-col">
+        <div class="pt-title">Standard Delivery Apps</div>
+        <div class="pt-row"><span>Monthly Sales</span> <span>₹50,000</span></div>
+        <div class="pt-row"><span>Commission (25%)</span> <span class="pt-val red">-₹12,500</span></div>
+        <div class="pt-row"><span>Promo Fees</span> <span class="pt-val red">-₹2,000</span></div>
+        <div class="pt-row bold"><span>Your Take-home</span> <span>₹35,500</span></div>
+      </div>
+      
+      <div class="pt-col zteel">
+        <div class="pt-title">Zteel Partnership</div>
+        <div class="pt-row"><span>Monthly Sales</span> <span>₹50,000</span></div>
+        <div class="pt-row"><span>Commission (0%)</span> <span class="pt-val">₹0</span></div>
+        <div class="pt-row"><span>Zteel Flat Fee</span> <span class="pt-val">- Fixed ₹</span></div>
+        <div class="pt-row bold"><span>Your Take-home</span> <span style="color: var(--gold);">Everything Else</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="join" class="cta-section">
+  <div class="wrap" style="max-width: 700px;">
+    <h2 style="font-size: clamp(40px, 5vw, 56px); margin-bottom: 24px;">Reclaim your neighborhood.</h2>
+    <p style="font-size: 18px;">We are currently onboarding a highly curated list of local restaurants in Kerala. Enter your email to secure your spot on the platform.</p>
+    
+    <form class="waitlist-form" id="waitlistForm" action="https://formspree.io/f/mpqgkqpw" method="POST">
+      <div class="row">
+        <input type="text" id="wName" name="name" placeholder="Full Name" required>
+        <input type="text" id="wShop" name="restaurant" placeholder="Restaurant / Brand Name" required>
+      </div>
+      <input type="email" id="wEmail" name="email" placeholder="Professional Email or Phone" required>
+      <button type="submit" class="btn btn-primary">Submit Application</button>
+    </form>
+    
+    <div id="formConfirm">
+      <h3>Application Received</h3>
+      <p>Welcome to the future of local dining. Our team will review your application and be in touch shortly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="logo">Z<span>teel</span></a>
+        <p class="footer-desc">The premium tech engine empowering local independent food businesses. Zero food waste, zero commissions.</p>
+      </div>
+      <div class="f-links">
+        <div class="f-col">
+          <h4>Platform</h4>
+          <a href="#vision">The Vision</a>
+          <a href="#arsenal">Features</a>
+          <a href="#demo">How it works</a>
+        </div>
+        <div class="f-col">
+          <h4>Company</h4>
+          <a href="#join">Partner with us</a>
+          <a href="#">Careers</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Zteel Technologies. Launching in Kerala, India.</span>
+      <span>Designed for the Legends.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Dynamic Navbar Background on Scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      navbar.classList.add('dark-nav');
+    } else {
+      navbar.classList.remove('dark-nav');
+    }
+  });
+
+  // Sophisticated Live Demo Engine
+  (function(){
+    const maxPrice = 450;
+    const minPrice = 220;
+    const steps = 15;
+    let currentStep = 0;
+    
+    const elPrice = document.getElementById('dynPrice');
+    const elBar = document.getElementById('dynBar');
+    const elTime = document.getElementById('dynTime');
+    const elViews = document.getElementById('dynViews');
+    
+    function updateDemo() {
+      currentStep = (currentStep + 1) % (steps + 1);
+      const progress = currentStep / steps; // 0 to 1
+      
+      const currentPrice = Math.round(maxPrice - ((maxPrice - minPrice) * progress));
+      elPrice.textContent = '₹' + currentPrice;
+      elBar.style.width = (100 - (progress * 100)) + '%';
+      
+      const minsLeft = Math.max(0, 120 - (currentStep * 8));
+      const h = Math.floor(minsLeft / 60);
+      const m = minsLeft % 60;
+      elTime.textContent = currentStep === steps ? 'Offer Ended' : `Closes in ${h}h ${m.toString().padStart(2, '0')}m`;
+      
+      const baseViews = 4;
+      const views = baseViews + Math.floor(progress * 25) + Math.floor(Math.random() * 3);
+      elViews.textContent = currentStep === steps ? '-' : `${views} viewing now`;
+      
+      if (currentStep === steps) {
+        setTimeout(() => { currentStep = -1; updateDemo(); }, 2000);
+      }
+    }
+    
+    setInterval(updateDemo, 2000);
+  })();
+
+  // Waitlist form — Live Data Collection via Formspree
+  const form = document.getElementById('waitlistForm');
+  const confirm = document.getElementById('formConfirm');
+  
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault(); // Prevents the page from refreshing
+    
+    // Grab the data from the form
+    const data = new FormData(form);
+    
+    try {
+      // Send it to Formspree silently
+      const response = await fetch(form.action, {
+        method: form.method,
+        body: data,
+        headers: {
+          'Accept': 'application/json'
+        }
+      });
+      
+      if (response.ok) {
+        // If successful, hide form and show the premium success message
+        form.style.display = 'none';
+        confirm.style.display = 'block';
+        form.reset(); // clears the inputs
+      } else {
+        alert("Oops! There was a problem submitting your application. Please try again.");
+      }
+    } catch (error) {
+      alert("Oops! There was a network error. Please try again.");
+    }
+  });
+</script>
+
+</body>
+</html>
